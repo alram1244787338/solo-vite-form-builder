@@ -1,4 +1,12 @@
 <script setup lang="ts">
+import { useFormBuilder } from '../composables/useFormBuilder'
+import FormItem from './FormItem.vue'
+
+const { formSchema, selectComponent } = useFormBuilder()
+
+function handleCanvasClick() {
+  selectComponent(null)
+}
 </script>
 
 <template>
@@ -6,12 +14,21 @@
     <div class="canvas-toolbar">
       <span class="canvas-title">画布预览</span>
     </div>
-    <div class="canvas-content">
+    <div class="canvas-content" @click="handleCanvasClick">
       <div class="canvas-area">
-        <div class="placeholder">
-          <p>表单画布区域</p>
-          <p class="placeholder-desc">拖拽组件到此处进行编辑</p>
-        </div>
+        <template v-if="formSchema.components.length === 0">
+          <div class="placeholder">
+            <p>表单画布区域</p>
+            <p class="placeholder-desc">点击左侧组件添加到此处</p>
+          </div>
+        </template>
+        <template v-else>
+          <FormItem
+            v-for="comp in formSchema.components"
+            :key="comp.id"
+            :component="comp"
+          />
+        </template>
       </div>
     </div>
   </main>

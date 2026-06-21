@@ -5,12 +5,18 @@ export interface FormSchema {
   components: FormComponent[]
 }
 
+export interface FormComponentProps {
+  label?: string
+  placeholder?: string
+  required?: boolean
+  [key: string]: any
+}
+
 export interface FormComponent {
   id: string
-  type: string
-  label?: string
-  field?: string
-  props?: Record<string, any>
+  type: ComponentType
+  field: string
+  props: FormComponentProps
   children?: FormComponent[]
 }
 
@@ -20,11 +26,13 @@ export type ComponentType =
   | 'select'
   | 'radio'
   | 'checkbox'
-  | 'date-picker'
-  | 'time-picker'
-  | 'switch'
-  | 'slider'
-  | 'upload'
   | 'button'
   | 'divider'
-  | 'text'
+
+export interface ComponentDefinition {
+  type: ComponentType
+  name: string
+  icon: string
+  defaultLabel: string
+  defaultProps: FormComponentProps
+}

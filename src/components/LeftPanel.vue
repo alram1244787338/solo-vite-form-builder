@@ -1,4 +1,12 @@
 <script setup lang="ts">
+import { useFormBuilder } from '../composables/useFormBuilder'
+import type { ComponentType } from '../types/form'
+
+const { componentDefinitions, addComponent } = useFormBuilder()
+
+function handleClick(type: ComponentType) {
+  addComponent(type)
+}
 </script>
 
 <template>
@@ -7,9 +15,16 @@
       <span class="panel-title">组件面板</span>
     </div>
     <div class="panel-content">
-      <div class="placeholder">
-        <p>组件拖拽区</p>
-        <p class="placeholder-desc">待开发组件列表</p>
+      <div class="component-grid">
+        <div
+          v-for="def in componentDefinitions"
+          :key="def.type"
+          class="component-card"
+          @click="handleClick(def.type)"
+        >
+          <span class="component-icon">{{ def.icon }}</span>
+          <span class="component-name">{{ def.name }}</span>
+        </div>
       </div>
     </div>
   </aside>
@@ -44,24 +59,44 @@
   overflow-y: auto;
 }
 
-.placeholder {
+.component-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-sm);
+}
+
+.component-card {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  height: 200px;
-  color: var(--color-text-placeholder);
-  text-align: center;
-  border: 1px dashed var(--color-border-base);
+  gap: var(--spacing-xs);
+  padding: var(--spacing-md) var(--spacing-sm);
+  background-color: var(--color-bg-base);
+  border: 1px solid var(--color-border-light);
   border-radius: var(--border-radius-base);
+  cursor: pointer;
+  transition: var(--transition-base);
+  user-select: none;
 }
 
-.placeholder p {
-  font-size: var(--font-size-base);
+.component-card:hover {
+  border-color: var(--color-primary);
+  background-color: rgba(24, 144, 255, 0.05);
+  transform: translateY(-1px);
 }
 
-.placeholder-desc {
-  margin-top: var(--spacing-sm);
+.component-card:active {
+  transform: translateY(0);
+}
+
+.component-icon {
+  font-size: 24px;
+  line-height: 1;
+}
+
+.component-name {
   font-size: var(--font-size-small);
+  color: var(--color-text-primary);
 }
 </style>
